@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#F5F0EB">
+  <title>Patchwork - Quilt Designer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <h1 class="logo">Patchwork</h1>
+    </div>
+    <div class="top-bar-center">
+      <span class="project-name" id="projectName">Untitled Quilt</span>
+    </div>
+    <div class="top-bar-right">
+      <button class="icon-btn" id="undoBtn" aria-label="Undo" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button class="icon-btn" id="redoBtn" aria-label="Redo" disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"/></svg>
+      </button>
+      <button class="icon-btn" id="previewBtn" aria-label="Preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Size Picker Modal -->
+  <div class="modal-overlay" id="sizeModal">
+    <div class="modal">
+      <h2>New Quilt</h2>
+      <p class="modal-subtitle">Choose a size to get started</p>
+      <div class="size-presets">
+        <button class="size-preset" data-width="36" data-height="36">
+          <span class="preset-icon">&#9632;</span>
+          <span class="preset-name">Baby</span>
+          <span class="preset-dims">36" &times; 36"</span>
+        </button>
+        <button class="size-preset" data-width="50" data-height="65">
+          <span class="preset-icon">&#9644;</span>
+          <span class="preset-name">Throw</span>
+          <span class="preset-dims">50" &times; 65"</span>
+        </button>
+        <button class="size-preset" data-width="68" data-height="90">
+          <span class="preset-icon">&#9644;</span>
+          <span class="preset-name">Twin</span>
+          <span class="preset-dims">68" &times; 90"</span>
+        </button>
+        <button class="size-preset" data-width="86" data-height="90">
+          <span class="preset-icon">&#9644;</span>
+          <span class="preset-name">Queen</span>
+          <span class="preset-dims">86" &times; 90"</span>
+        </button>
+        <button class="size-preset" data-width="104" data-height="90">
+          <span class="preset-icon">&#9644;</span>
+          <span class="preset-name">King</span>
+          <span class="preset-dims">104" &times; 90"</span>
+        </button>
+      </div>
+      <div class="custom-size">
+        <h3>Custom Size</h3>
+        <div class="custom-size-inputs">
+          <div class="input-group">
+            <label for="customWidth">Width</label>
+            <div class="input-with-unit">
+              <input type="number" id="customWidth" min="12" max="200" value="60" />
+              <span class="unit">in</span>
+            </div>
+          </div>
+          <span class="size-x">&times;</span>
+          <div class="input-group">
+            <label for="customHeight">Height</label>
+            <div class="input-with-unit">
+              <input type="number" id="customHeight" min="12" max="200" value="80" />
+              <span class="unit">in</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid-config">
+          <div class="input-group">
+            <label for="gridCols">Columns</label>
+            <input type="number" id="gridCols" min="1" max="30" value="6" />
+          </div>
+          <span class="size-x">&times;</span>
+          <div class="input-group">
+            <label for="gridRows">Rows</label>
+            <input type="number" id="gridRows" min="1" max="30" value="8" />
+          </div>
+        </div>
+        <button class="btn-primary" id="customSizeBtn">Create Quilt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Canvas Area -->
+  <main class="canvas-area" id="canvasArea">
+    <div id="canvasContainer"></div>
+  </main>
+
+  <!-- Bottom Toolbar -->
+  <nav class="bottom-bar" id="bottomBar">
+    <button class="tool-btn active" data-tool="select" aria-label="Select">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+      <span>Select</span>
+    </button>
+    <button class="tool-btn" data-tool="block" aria-label="Blocks">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      <span>Blocks</span>
+    </button>
+    <button class="tool-btn" data-tool="color" aria-label="Color">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="22"/><line x1="2" y1="12" x2="8" y2="12"/><line x1="16" y1="12" x2="22" y2="12"/></svg>
+      <span>Color</span>
+    </button>
+    <button class="tool-btn" data-tool="merge" aria-label="Merge">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="12" y1="2" x2="12" y2="22" stroke-dasharray="4 2"/><line x1="2" y1="12" x2="22" y2="12" stroke-dasharray="4 2"/></svg>
+      <span>Merge</span>
+    </button>
+    <button class="tool-btn" data-tool="export" aria-label="Export">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Export</span>
+    </button>
+  </nav>
+
+  <script src="https://unpkg.com/konva@9/konva.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
